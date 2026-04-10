@@ -1,0 +1,192 @@
+{
+	"info": {
+		"name": "Proveedor CRUD API",
+		"description": "Colección de pruebas para el CRUD de Proveedor",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8090",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Insertar Proveedor",
+			"request": {
+				"method": "POST",
+				"url": "{{baseUrl}}/rest/proveedor",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Farmacia Central\",\n  \"dni\": \"12345678\",\n  \"pais\": {\n    \"idPais\": 1\n  },\n  \"tipoProveedor\": {\n    \"idDataCatalogo\": 1\n  }\n}"
+				}
+			},
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Estado 201 Created\", function() {",
+							"    pm.expect(pm.response.status).to.equal(201);",
+							"});",
+							"pm.test(\"Respuesta contiene mensaje\", function() {",
+							"    var json = pm.response.json();",
+							"    pm.expect(json).to.have.property('mensaje');",
+							"});"
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Listar Todos los Proveedores",
+			"request": {
+				"method": "GET",
+				"url": "{{baseUrl}}/rest/proveedor"
+			}
+		},
+		{
+			"name": "3. Listar Proveedores por Nombre",
+			"request": {
+				"method": "GET",
+				"url": "{{baseUrl}}/rest/proveedor/listaPorNombre/Farmacia"
+			}
+		},
+		{
+			"name": "4. Actualizar Proveedor",
+			"request": {
+				"method": "PUT",
+				"url": "{{baseUrl}}/rest/proveedor",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"idProveedor\": 1,\n  \"nombre\": \"Farmacia Central Actualizada\",\n  \"dni\": \"12345678\",\n  \"estado\": 1,\n  \"pais\": {\n    \"idPais\": 1\n  },\n  \"tipoProveedor\": {\n    \"idDataCatalogo\": 1\n  }\n}"
+				}
+			},
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Estado 200 OK\", function() {",
+							"    pm.expect(pm.response.status).to.equal(200);",
+							"});"
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Eliminar Proveedor",
+			"request": {
+				"method": "DELETE",
+				"url": "{{baseUrl}}/rest/proveedor/1"
+			},
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Estado 200 OK\", function() {",
+							"    pm.expect(pm.response.status).to.equal(200);",
+							"});",
+							"pm.test(\"Mensaje de eliminación\", function() {",
+							"    var json = pm.response.json();",
+							"    pm.expect(json.mensaje).to.includes('eliminado');",
+							"});"
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Insertar Proveedor - Validar Nombre Vacío",
+			"request": {
+				"method": "POST",
+				"url": "{{baseUrl}}/rest/proveedor",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"\",\n  \"dni\": \"12345678\"\n}"
+				}
+			},
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Estado 400 Bad Request\", function() {",
+							"    pm.expect(pm.response.status).to.equal(400);",
+							"});"
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "7. Actualizar Proveedor - Validar ID Obligatorio",
+			"request": {
+				"method": "PUT",
+				"url": "{{baseUrl}}/rest/proveedor",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Nuevo Proveedor\",\n  \"dni\": \"87654321\"\n}"
+				}
+			},
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Estado 400 Bad Request\", function() {",
+							"    pm.expect(pm.response.status).to.equal(400);",
+							"});"
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "8. Eliminar Proveedor - ID No Existente",
+			"request": {
+				"method": "DELETE",
+				"url": "{{baseUrl}}/rest/proveedor/99999"
+			},
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Estado 404 Not Found\", function() {",
+							"    pm.expect(pm.response.status).to.equal(404);",
+							"});"
+						]
+					}
+				}
+			]
+		}
+	]
+}

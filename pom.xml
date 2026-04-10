@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.empresa</groupId>
-	<artifactId>Semana04_Elitec_Servicios_Rest</artifactId>
+	<artifactId>Semana05_Elitec_Servicios_Rest</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>Semana04_Elitec_Servicios_Rest</name>
+	<name>Semana05_Elitec_Servicios_Rest</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>
